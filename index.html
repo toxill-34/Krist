@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login - Company Entries</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="login-box">
+<h2>Company Entries</h2>
+<p>Login to manage companies</p>
+<input type="text" id="username" placeholder="Enter your name">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="error"></p>
+<p class="hint">Password: <b>1234</b></p>
+</div>
+<script>
+function login(){
+  let name = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+  if(name==""){ document.getElementById("error").innerHTML="Enter your name"; return; }
+  if(pass=="1234"){ localStorage.setItem("adminName", name); window.location.href="index.html"; }
+  else{ document.getElementById("error").innerHTML="Wrong password! Try 1234"; }
+}
+</script>
+</body>
+</html>

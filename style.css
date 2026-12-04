@@ -1,0 +1,19 @@
+body{font-family:Arial;margin:0;background:#f2f2f2}
+.top-bar{background:#FFD700;padding:12px;font-weight:bold;font-size:18px}
+.container{max-width:1000px;margin:20px auto;padding:0 15px}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.stats{display:flex;gap:10px}
+.card{background:white;padding:12px 18px;border-radius:8px;text-align:center;box-shadow:0 0 5px #ccc}
+.box{background:white;padding:20px;border-radius:10px;margin-top:15px;box-shadow:0 0 8px #ccc}
+input,select{width:31%;padding:10px;margin:5px;border:1px solid #ccc;border-radius:5px}
+button{background:green;color:white;padding:11px 18px;border:none;border-radius:5px;cursor:pointer;margin:5px}
+button.grey{background:#333}
+button.green{background:#007bff}
+.login-box{background:white;width:320px;margin:100px auto;padding:25px;border-radius:10px;text-align:center;box-shadow:0 0 10px #ccc}
+.login-box input{width:90%}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}
+th{background:#333;color:white}
+#error{color:red;font-weight:bold}
+.hint{font-size:13px;color:#666}
+@media(max-width:700px){input,select{width:90%}.stats{width:100%}}

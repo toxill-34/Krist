@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head><title>Company Entries Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="top-bar"><marquee>Welcome to Company Entries System - Add, Search & Manage Companies</marquee></div>
+<div class="container">
+  <div class="header">
+    <div><h2>Company Entries</h2><p id="welcome"></p></div>
+    <div class="stats">
+      <div class="card">Total Companies<br><b id="totalCount">0</b></div>
+      <div class="card">Total Employees<br><b id="totalEmp">0</b></div>
+      <div class="card">Active<br><b id="activeCount">0</b></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 id="formTitle">Add New Company</h3>
+    <input type="hidden" id="editId">
+    <input type="text" id="cName" placeholder="Company Name *">
+    <input type="text" id="cReg" placeholder="Registration No. e.g REG-001">
+    <input type="text" id="cOwner" placeholder="Owner / Director Name">
+    <input type="text" id="cPhone" placeholder="Phone e.g 0712345678">
+    <input type="text" id="cEmail" placeholder="Email">
+    <input type="text" id="cLocation" placeholder="Location / Town">
+    <select id="cType">
+      <option value="Sole Proprietor">Sole Proprietor</option>
+      <option value="Limited Company">Limited Company</option>
+      <option value="Partnership">Partnership</option>
+      <option value="NGO">NGO</option>
+      <option value="Other">Other</option>
+    </select>
+    <input type="number" id="cEmp" placeholder="Number of Employees">
+    <select id="cStatus">
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+      <option value="Pending">Pending</option>
+    </select>
+    <input type="date" id="cDate">
+    <button onclick="saveCompany()" id="saveBtn">Add Company</button>
+    <button onclick="clearForm()" class="grey">Clear</button>
+  </div>
+
+  <div class="box">
+    <h3>All Companies</h3>
+    <input type="text" id="search" onkeyup="displayCompanies()" placeholder="Search by name, location, owner...">
+    <button onclick="exportCSV()" class="green">Download CSV</button>
+    <button onclick="window.print()" class="grey">Print</button>
+    <table>
+      <thead><tr><th>Company</th><th>Owner</th><th>Phone</th><th>Location</th><th>Type</th><th>Emp</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="companyList"></tbody>
+    </table>
+    <p id="noData">No companies yet. Add one above.</p>
+  </div>
+  <a href="login.html">Logout</a>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
