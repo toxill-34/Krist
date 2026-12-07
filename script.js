@@ -17,7 +17,8 @@ function saveCompany(){
     location: document.getElementById("cLocation").value,
     type: document.getElementById("cType").value,
     emp: document.getElementById("cEmp").value || 0,
-    emp Name:document.getElementById(cempname).value,
+    Employee Names (separate with number)
+e.g. John, Mary, Peter
     status: document.getElementById("cStatus").value,
     date: document.getElementById("cDate").value
   };
