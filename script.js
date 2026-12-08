@@ -17,21 +17,7 @@ function saveCompany(){
     location: document.getElementById("cLocation").value,
     type: document.getElementById("cType").value,
     emp: document.getElementById("cEmp").value || 0,
-    {/* Employee Names Input */}
-<div>
-  <label>Names of Employees</label>
-  <textarea
-    placeholder="Type names, one per line. Example:
-John Kamau
-Mary Wanjiru
-Peter Otieno"
-    value={employeeNames}
-    onChange={(e) => setEmployeeNames(e.target.value)}
-    rows={4}
-    style={{ width: "100%", padding: "10px", borderRadius: "8px" }}
-  />
-  <p style={{ fontSize: "12px" }}>Type one name per line</p>
-</div>
+  emp.name: document.getElementById("e.name").value,
     status: document.getElementById("cStatus").value,
     date: document.getElementById("cDate").value
   };
@@ -61,7 +47,7 @@ function displayCompanies(){
     html += `<tr>
       <td><b>${c.name}</b><br><small>${c.reg} | ${c.date}</small></td>
       <td>${c.owner}<br><small>${c.email}</small></td>
-      <td>${c.phone}</td><td>${c.location}</td><td>${c.type}</td><td>${c.emp}</td>
+      <td>${c.phone}</td><td>${c.location}</td><td>${c.type}</td><td>${c.emp}</td><td>${e.name}</td>
       <td>${c.status}</td>
       <td><button onclick="editCompany('${c.id}')">Edit</button> <button onclick="deleteCompany('${c.id}')" style="background:red">Delete</button></td>
     </tr>`;
@@ -83,6 +69,7 @@ function editCompany(id){
   document.getElementById("cLocation").value=c.location;
   document.getElementById("cType").value=c.type;
   document.getElementById("cEmp").value=c.emp;
+   document.getElementById("ename").value=e.name;
   document.getElementById("cStatus").value=c.status;
   document.getElementById("cDate").value=c.date;
   document.getElementById("formTitle").innerHTML="Edit Company";
@@ -93,12 +80,12 @@ function deleteCompany(id){
   if(confirm("Delete this company?")){ companies = companies.filter(c=>c.id!=id); localStorage.setItem("companies", JSON.stringify(companies)); displayCompanies(); }
 }
 function clearForm(){
-  ["editId","cName","cReg","cOwner","cPhone","cEmail","cLocation","cEmp"].forEach(i=>document.getElementById(i).value="");
+  ["editId","cName","cReg","cOwner","cPhone","cEmail","cLocation","cEmp","e.name"].forEach(i=>document.getElementById(i).value="");
   document.getElementById("formTitle").innerHTML="Add New Company";
   document.getElementById("saveBtn").innerHTML="Add Company";
 }
 function exportCSV(){
-  let csv = "Name,Reg,Owner,Phone,Email,Location,Type,Employees,Status,Date\n";
+  let csv = "Name,Reg,Owner,Phone,Email,Location,Type,Employees,name,Status,Date\n";
   companies.forEach(c=>{ csv += `"${c.name}","${c.reg}","${c.owner}","${c.phone}","${c.email}","${c.location}","${c.type}","${c.emp}","${c.status}","${c.date}"\n`; });
   let a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="companies.csv"; a.click();
 }
