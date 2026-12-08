@@ -17,10 +17,26 @@ function saveCompany(){
     location: document.getElementById("cLocation").value,
     type: document.getElementById("cType").value,
     emp: document.getElementById("cEmp").value || 0,
+    {/* Employee Names Input */}
+<div>
+  <label>Names of Employees</label>
+  <textarea
+    placeholder="Type names, one per line. Example:
+John Kamau
+Mary Wanjiru
+Peter Otieno"
+    value={employeeNames}
+    onChange={(e) => setEmployeeNames(e.target.value)}
+    rows={4}
+    style={{ width: "100%", padding: "10px", borderRadius: "8px" }}
+  />
+  <p style={{ fontSize: "12px" }}>Type one name per line</p>
+</div>
     status: document.getElementById("cStatus").value,
     date: document.getElementById("cDate").value
   };
   if(!data.name){ alert("Please enter Company Name"); return; }
+  const [employeeNames, setEmployeeNames] = useState("");
   if(id){
     let i = companies.findIndex(c=>c.id==id);
     companies[i]=data;
@@ -30,6 +46,14 @@ function saveCompany(){
   alert("Company Saved!");
 }
 function displayCompanies(){
+  <div>
+  <strong>Employees:</strong>
+  <ul>
+    {company.employeeNames.map((name, i) => (
+      <li key={i}>{name}</li>
+    ))}
+  </ul>
+</div>
   let search = document.getElementById("search").value.toLowerCase();
   let filtered = companies.filter(c => (c.name+" "+c.location+" "+c.owner+" "+c.phone).toLowerCase().includes(search));
   let html = "";
