@@ -17,3 +17,16 @@ th{background:#333;color:white}
 #error{color:red;font-weight:bold}
 .hint{font-size:13px;color:#666}
 @media(max-width:700px){input,select{width:90%}.stats{width:100%}}
+table{
+  width:100%;
+  border-collapse:collapse;
+  display:block;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+th, td{
+  padding:10px;
+  text-align:left;
+  border:1px solid #ddd;
+  min-width:100px;
+}

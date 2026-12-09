@@ -37,7 +37,6 @@ function saveCompany(){
   clearForm(); displayCompanies();
   alert("Company Saved!");
 }
-
 function displayCompanies(){
   let search = getVal("search").toLowerCase();
   let filtered = companies.filter(c => (c.name+" "+c.location+" "+c.owner+" "+c.phone).toLowerCase().includes(search));
@@ -63,7 +62,6 @@ function displayCompanies(){
   document.getElementById("totalEmp").innerHTML = companies.reduce((s,c)=>s+Number(c.emp||0),0);
   document.getElementById("activeCount").innerHTML = companies.filter(c=>c.status=="Active").length;
 }
-
 function editCompany(id){
   let c = companies.find(x=>x.id==id);
   setVal("editId", c.id);
