@@ -53,7 +53,9 @@ function displayCompanies(){
       <td>${c.phone}</td><td>${c.location}</td><td>${c.type}</td>
       <td>${c.emp}<br><small>${namesList}</small></td>
       <td>${c.status}</td>
-      <td><button onclick="editCompany('${c.id}')">Edit</button> <button onclick="deleteCompany('${c.id}')" style="background:red">Delete</button></td>
+      <td><button onclick="editCompany('${c.id}')">Edit</button>
+      <td>${c.Action}</td>
+       <button onclick="deleteCompany('${c.id}')" style="background:red">Delete</button></td>
     </tr>`;
   });
   document.getElementById("companyList").innerHTML = html;
