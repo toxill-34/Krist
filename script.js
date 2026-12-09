@@ -95,6 +95,6 @@ function clearForm(){
 
 function exportCSV(){
   let csv = "Name,Reg,Owner,Phone,Email,Location,Type,Employees,Employee Names,Status,Date\n";
-  companies.forEach(c=>{ csv += `"${c.name}","${c.reg}","${c.owner}","${c.phone}","${c.email}","${c.location}","${c.type}","${c.emp}","${(c.empNames||"").replace(/\n/g, "; ")}","${c.status}","${c.date}"\n`; });
+  companies.forEach(c=>{ csv += `"${c.name}","${c.reg}","${c.owner}","${c.phone}","${c.email}","${c.location}","${c.type}","${c.Emp}","${(c.EmpNames||"").replace(/\n/g, "; ")}","${c.status}","${c.date}"\n`; });
   let a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="companies.csv"; a.click();
 }
